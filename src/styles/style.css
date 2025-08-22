@@ -1,0 +1,296 @@
+/* --- ESTILO PADRÃO --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* --- ESTILO DO BODY --- */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fdf2f2;
+  color: #4a0a0a;
+  line-height: 1.6;
+  padding: 20px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* --- ESTILO DOS NAV's --- */
+nav {
+  background: #b22222;
+  padding: 10px;
+  display: flex;
+  gap: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+nav a {
+  color: #fff0f0;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.15);
+  transition: background-color 0.3s, color 0.3s;
+  position: relative;
+}
+
+nav a:hover {
+  color: #ffc1c1;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  bottom: 6px;
+  width: 0;
+  height: 2px;
+  background-color: #ffc1c1;
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+nav a:hover::after {
+  width: calc(100% - 20px);
+}
+
+/* --- ESTILIZAÇÃO DO TEMA PADRÃO --- */
+#toggle-theme {
+  margin-left: auto;
+  font-size: 1.3rem;
+  background: transparent;
+  border: none;
+  color: #fff0f0;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+#toggle-theme:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 8px #ff6f6f88;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+#toggle-theme:active {
+  transform: scale(1.1);
+  box-shadow: 0 0 12px #ff6f6fcc;
+}
+
+.container {
+  background: #fff0f0;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 2px 8px rgba(178, 34, 34, 0.2);
+  max-width: 800px;
+  margin: auto;
+  transition: background-color 0.3s, color 0.3s;
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeSlideIn 0.7s forwards ease-out;
+}
+
+/* --- ESTILIZAÇÃO DOS TEXTOS --- */
+h1, h2 {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeSlideIn 0.8s forwards ease-out;
+  animation-delay: 0.3s;
+  margin-bottom: 10px;
+  color: #b22222;
+}
+
+h2 {
+  animation-delay: 0.5s;
+  color: #cd5c5c;
+}
+
+p {
+  margin-bottom: 10px;
+}
+
+/* --- LETRA CAPITULAR --- */
+.container p::first-letter {
+  float: left;
+  font-size: 3rem;
+  font-weight: bold;
+  line-height: 1;
+  padding-right: 8px;
+  color: #b22222;
+  font-family: 'Georgia', serif;
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+.container a {
+  color: #b22222;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.container a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 2px;
+  background-color: #ff6f6f;
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.container a:hover {
+  color: #ff6f6f;
+}
+
+.container a:hover::after {
+  width: 100%;
+}
+
+/* ---  ESTILO DAS IMAGENS  --- */
+/* --- (Git Hub & LinkedIn) --- */
+.social-links {
+  margin: 20px 0;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-links svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.3s ease;
+  color: #0a66c2;
+}
+
+.social-links .icon-github {
+  color: #333;
+}
+
+/* ====== DARK THEME ====== */
+body.dark-theme {
+  background-color: #1a0000; 
+  color: #f5eaea;
+}
+
+body.dark-theme nav {
+  background: #330000;
+}
+
+body.dark-theme nav a {
+  color: #f5eaea;
+}
+
+body.dark-theme nav a:hover {
+  color: #ffb3b3;
+}
+
+body.dark-theme nav a::after {
+  background-color: #ffb3b3;
+}
+
+body.dark-theme #toggle-theme {
+  color: #f5eaea;
+}
+
+body.dark-theme .container {
+  background: #2a0000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+
+body.dark-theme h1 {
+  color: #ff6f6f;
+}
+
+body.dark-theme h2 {
+  color: #ff9999;
+}
+
+body.dark-theme p {
+  color: #f0e6e6;
+}
+
+body.dark-theme .social-links svg {
+  color: #4da6ff;
+}
+
+body.dark-theme .social-links .icon-github {
+  color: #e0e0e0;
+}
+
+body.dark-theme .social-links .icon-linkedin {
+  color: #80c1ff;
+}
+
+/* ====== ANIMAÇÃO ====== */
+@keyframes fadeSlideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ====== RESPONSIVIDADE ====== */
+@media (max-width: 768px) {
+    body {
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    header, footer {
+        text-align: center;
+        padding: 15px;
+    }
+
+    p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+/* --- SOBRE MIM --- */
+.sobre-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.foto-perfil {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* --- SOBRE MIM (DISPLAY) --- */
+@media (max-width: 768px) {
+  .sobre-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
